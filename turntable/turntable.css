@@ -1,0 +1,151 @@
+/* ------------------------------------------------------------
+   Turntable — hand-drawn record player you can play
+   Every position below is a % of the original 2360 × 1640 drawing,
+   so the whole thing scales with its container.
+   ------------------------------------------------------------ */
+
+:root {
+  --ink: #1f4dc7;   /* crayon blue */
+  --paper: #fff;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.turntable-wrap {
+  width: min(780px, 94vw);
+  padding: 7% 0 24px;          /* headroom for the floating notes */
+  text-align: center;
+}
+
+/* ---------- the button that holds every layer ---------- */
+
+.turntable {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2360 / 1640;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.turntable:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 6px;
+}
+
+.turntable img,
+.turntable .tt-label {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 1. the still drawing */
+.tt-base {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 2. spinning record surface, only visible inside the record's shape */
+.tt-spin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url(images/record-mask.webp) 0 0 / 100% 100% no-repeat;
+          mask: url(images/record-mask.webp) 0 0 / 100% 100% no-repeat;
+}
+
+/* The record is stored as a flat circle. It's squashed into the drawing's
+   perspective here; turntable.js adds the spin angle each frame. */
+.tt-record {
+  left: 44.492%;
+  top: 31.524%;
+  width: 55.085%;
+  height: auto;
+  transform-origin: 0 0;
+  transform: rotate(-4deg) scaleY(0.37) rotate(0rad) translate(-50%, -50%);
+}
+
+/* light streaks are drawn on this canvas by turntable.js */
+.tt-streaks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3. centre label: a strip of 48 pre-drawn frames, stepped through by turntable.js */
+.tt-label {
+  left: 35.169%;
+  top: 25.915%;
+  width: 19.28%;
+  height: 11.402%;
+  background: url(images/label-frames.webp) 0 0 / 100% 4800% no-repeat;
+}
+
+/* 4. tonearm: swings from its rest spot (106°) onto the record (158°) */
+.tt-arm {
+  left: 79.873%;
+  top: 22.561%;
+  width: 19.915%;
+  height: 8.537%;
+  transform-origin: 10.638% 50%;    /* the pivot under the knob */
+  transform: rotate(106deg);
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.turntable.is-on   .tt-arm { transform: rotate(158deg); }
+.turntable.is-down .tt-arm { transform: rotate(158deg) scale(0.985); } /* needle settles */
+
+.tt-knob {
+  left: 76.483%;
+  top: 17.073%;
+  width: 12.924%;
+  height: 18.598%;
+}
+
+/* floating music notes (created by turntable.js) */
+.tt-note {
+  width: 5.2%;
+  height: auto;
+  opacity: 0;
+  z-index: 2;
+}
+.tt-note.is-big { width: 7.4%; }
+
+/* ---------- Spotify "now playing" line ---------- */
+
+.tt-now-playing {
+  margin: 4px 0 0;
+  font-family: Gaegu, "Comic Sans MS", cursive;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: clamp(17px, 2.6vw, 22px);
+  line-height: 1.3;
+}
+.tt-now-playing a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* respect people who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emma López</title>
+
+  <!-- handwriting font for the little captions -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="turntable/turntable.css">
+</head>
+<body>
+
+  <main class="turntable-wrap">
+    <!-- The whole turntable is one button: click (or Enter / Space) to play and stop. -->
+    <button class="turntable" id="turntable" aria-pressed="false" aria-label="Play the record">
+      <!-- 1. the drawing itself, with nothing moving -->
+      <img class="tt-base" src="turntable/images/base.webp" alt="">
+
+      <!-- 2. the record surface that spins, clipped to the record's shape -->
+      <span class="tt-spin">
+        <img class="tt-record" id="tt-record" src="turntable/images/record.webp" alt="">
+        <canvas class="tt-streaks" id="tt-streaks"></canvas>
+      </span>
+
+      <!-- 3. the centre label (its ring turns, the "1" stays still) -->
+      <span class="tt-label" id="tt-label"></span>
+
+      <!-- 4. the tonearm, tucked under its knob -->
+      <img class="tt-arm" src="turntable/images/tonearm.webp" alt="">
+      <img class="tt-knob" src="turntable/images/tonearm-knob.webp" alt="">
+
+      <!-- music notes get added here by turntable.js while it plays -->
+    </button>
+
+    <!-- filled in by spotify-turntable.js; stays hidden until there's a song -->
+    <p class="tt-now-playing" id="tt-now-playing" hidden></p>
+  </main>
+
+  <script src="turntable/turntable.js"></script>
+  <!-- optional: live "now playing" from Spotify (needs /api/now-playing deployed) -->
+  <script src="turntable/spotify-turntable.js"></script>
+</body>
+</html>
