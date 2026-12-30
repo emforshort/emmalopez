@@ -1,47 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emma López</title>
-
-  <!-- handwriting font for the little captions -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="turntable/turntable.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma López</title>
+<link rel="icon" type="image/png" href="img/emma-avatar.png">
+<link rel="apple-touch-icon" href="img/emma-avatar.png">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&family=Geist+Mono:wght@400&family=Geist:wght@300&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <main class="turntable-wrap">
-    <!-- The whole turntable is one button: click (or Enter / Space) to play and stop. -->
-    <button class="turntable" id="turntable" aria-pressed="false" aria-label="Play the record">
-      <!-- 1. the drawing itself, with nothing moving -->
-      <img class="tt-base" src="turntable/images/base.webp" alt="">
 
-      <!-- 2. the record surface that spins, clipped to the record's shape -->
-      <span class="tt-spin">
-        <img class="tt-record" id="tt-record" src="turntable/images/record.webp" alt="">
-        <canvas class="tt-streaks" id="tt-streaks"></canvas>
-      </span>
+<aside class="sidebar">
+  <!-- name lockup: arch avatar + name -->
+  <a class="lockup" href="index.html" aria-label="Emma López, home">
+    <span class="lockup-icon" aria-hidden="true">
+      <span class="lockup-arch"></span>
+      <img src="img/emma-avatar-outline.png" alt="Emma López">
+    </span>
+    <span class="lockup-text">
+      <span class="lockup-name">Emma López</span>
+      <span class="lockup-sub">Designer + Engineer ⊹ ˚</span>
+    </span>
+  </a>
 
-      <!-- 3. the centre label (its ring turns, the "1" stays still) -->
-      <span class="tt-label" id="tt-label"></span>
+  <!-- page nav: numbered index + terminal prompt -->
+  <nav class="side-nav" aria-label="Main">
+    <a href="projects.html"><span class="nav-num">01</span><span class="nav-label">./work</span><span class="nav-dots"></span><span class="nav-hint">projects</span></a>
+    <a href="play.html"><span class="nav-num">02</span><span class="nav-label">./play</span><span class="nav-dots"></span><span class="nav-hint">doodles + fun</span></a>
+    <a href="about.html"><span class="nav-num">03</span><span class="nav-label">./about</span><span class="nav-dots"></span><span class="nav-hint">hi again!</span></a>
+    <a href="resume.pdf" target="_blank" rel="noopener"><span class="nav-num">04</span><span class="nav-label">./resume</span><span class="nav-dots"></span><span class="nav-hint">pdf ↗</span></a>
+  </nav>
 
-      <!-- 4. the tonearm, tucked under its knob -->
-      <img class="tt-arm" src="turntable/images/tonearm.webp" alt="">
-      <img class="tt-knob" src="turntable/images/tonearm-knob.webp" alt="">
+  <!-- locations with live local time (times filled in by script.js) -->
+  <div class="side-loc">
+    <p><span class="loc-dot"></span><span class="loc-city">SF, CA</span><span class="nav-dots"></span><time data-tz="America/Los_Angeles"></time></p>
+    <p><span class="loc-dot"></span><span class="loc-city">CHI, IL</span><span class="nav-dots"></span><time data-tz="America/Chicago"></time></p>
+  </div>
+</aside>
 
-      <!-- music notes get added here by turntable.js while it plays -->
-    </button>
+<main class="content">
+  <div class="desk">
+    <img class="desk-base" src="img/desk/desk.png" alt="Emma’s desk: a paper lantern, books, a laptop, a pen cup, earbuds and a desk lamp">
+    <div class="lamp-light" aria-hidden="true"></div>
+    <img class="desk-item lantern" src="img/desk/lantern.png" alt="" style="left:4.5%;top:0;width:24.714%">
+    <img class="desk-item bounce" src="img/desk/books.png"   alt="" style="left:17.286%;top:59.570%;width:10.571%">
+    <img class="desk-item bounce" src="img/desk/pen.png"     alt="" style="left:14.143%;top:79.102%;width:10.143%">
+    <img class="desk-item grow" src="img/desk/book.png"    alt="" style="left:24.5%;top:78.711%;width:17.5%">
+    <img class="desk-item grow" src="img/desk/laptop.png"  alt="" style="left:40.714%;top:63.086%;width:21.286%">
+    <img class="desk-item bounce" src="img/desk/pencup.png"  alt="" style="left:63.643%;top:69.336%;width:4.714%">
+    <img class="desk-item grow" src="img/desk/earbuds.png" alt="" style="left:68.571%;top:77.344%;width:9.429%">
+    <img class="desk-item bounce" src="img/desk/marker.png"  alt="" style="left:78.786%;top:77.930%;width:9.071%">
+    <img class="desk-item lamp" src="img/desk/lamp.png" alt="" style="left:72%;top:44.434%;width:23.143%">
 
-    <!-- filled in by spotify-turntable.js; stays hidden until there's a song -->
-    <p class="tt-now-playing" id="tt-now-playing" hidden></p>
-  </main>
+    <!-- intro, on the wall between the lantern and the lamp -->
+    <div class="desk-text">
+    <div class="desk-intro">
+      <p class="intro-hello">hello hello! i’m</p>
+      <h1 class="intro-name">Emma López <span class="intro-role">designer, engineer</span></h1>
+      <p class="intro-line">creating at the intersection of <span class="intro-em">connection</span> &amp; <span class="intro-em">delight</span>.</p>
+      <p class="intro-now">
+        Studying CS + Design @ <a href="https://www.stanford.edu" target="_blank" rel="noopener">Stanford</a><br>
+        Building community @ <a href="https://www.treehacks.com" target="_blank" rel="noopener">TreeHacks</a> &amp; <a href="https://www.kodewithklossy.com" target="_blank" rel="noopener">Kode With Klossy</a>
+      </p>
+    </div>
+    </div>
+  </div>
+</main>
 
-  <script src="turntable/turntable.js"></script>
-  <!-- optional: live "now playing" from Spotify (needs /api/now-playing deployed) -->
-  <script src="turntable/spotify-turntable.js"></script>
+<div class="cursor" aria-hidden="true"></div>
+
+<script src="script.js"></script>
 </body>
 </html>

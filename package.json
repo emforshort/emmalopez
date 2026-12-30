@@ -1,6 +1,0 @@
-{
-  "name": "emma's recently played",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=18" }
-}
